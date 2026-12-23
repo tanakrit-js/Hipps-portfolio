@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แฟ้มผลงาน</title>
+<meta name="description" content="สรุปกิจกรรมการอบรม การประชุม และงานวิทยากร">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+<div class="sheet">
+<header class="site-header">
+  <a class="site-name" href="index.html">แฟ้มผลงาน <span lang="en">Portfolio</span></a>
+  <nav aria-label="เมนูหลัก">
+    <a href="index.html" aria-current="page">หน้าหลัก</a>
+    <a href="activities.html">กิจกรรม</a>
+    <a href="about.html">เกี่ยวกับ</a>
+  </nav>
+</header>
+<main>
+  <div class="page-head">
+    <h1>สรุปผลงาน <span lang="en">Work summary</span></h1>
+    <p id="period"></p>
+  </div>
+  <p class="message" id="message" role="status" hidden></p>
+
+  <div id="summary" hidden>
+    <dl class="cards" id="cards"></dl>
+
+    <section aria-labelledby="chart-title">
+      <div class="section-head">
+        <h2 id="chart-title">กิจกรรมแยกตามประเภท <span lang="en">Activities by type</span></h2>
+        <ul class="key">
+          <li>1 ขีด = 1 กิจกรรม</li>
+          <li><span class="swatch led" aria-hidden="true"></span>วิทยากรหรือผู้จัด</li>
+          <li><span class="swatch" aria-hidden="true"></span>ผู้เข้าร่วม</li>
+          <li><span class="swatch selected" aria-hidden="true"></span>กำลังเลือก</li>
+        </ul>
+      </div>
+      <div class="timeline" id="timeline">
+        <div class="axis" id="axis" aria-hidden="true"></div>
+      </div>
+      <div class="readout" id="readout" aria-hidden="true"></div>
+    </section>
+
+    <details>
+      <summary>ดูกราฟเป็นตาราง</summary>
+      <table class="compact">
+        <thead><tr><th scope="col">ประเภท</th><th scope="col" class="num">ครั้ง</th><th scope="col" class="num">ชั่วโมง</th></tr></thead>
+        <tbody id="chart-table"></tbody>
+      </table>
+    </details>
+  </div>
+</main>
+<footer>ข้อมูล ณ วันที่ <span data-exported>–</span> <span lang="en">Data as of</span></footer>
+<noscript><p class="message">หน้านี้ต้องเปิดใช้ JavaScript เพื่อแสดงข้อมูล</p></noscript>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
