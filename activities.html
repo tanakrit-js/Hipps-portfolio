@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>กิจกรรม | แฟ้มผลงาน</title>
+<title>กิจกรรม | ธนกฤต</title>
 <meta name="description" content="สรุปกิจกรรมการอบรม การประชุม และงานวิทยากร">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23275484' d='M1 1h14v4H1zM1 6h14v4H1z'/%3E%3Cpath fill='%23b06378' d='M1 11h14v4H1z'/%3E%3C/svg%3E">
 <script>try{document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script>
@@ -12,7 +12,7 @@
 </head>
 <body>
 <header class="wrap top">
-  <a class="name" href="./">แฟ้มผลงาน</a>
+  <a class="name" href="./">ธนกฤต</a>
   <nav aria-label="เมนูหลัก">
     <a href="./">หน้าหลัก</a>
     <a href="activities.html" aria-current="page">กิจกรรม</a>
@@ -20,9 +20,28 @@
   <button type="button" id="theme">โหมดมืด</button>
 </header>
 <main class="wrap">
-<div class="intro"><h1>กิจกรรม</h1></div>
+<div class="intro"><h1>กิจกรรม</h1><p id="period"></p></div>
 <p class="message" id="message" role="alert" hidden></p>
+<div id="home" hidden>
+  <dl class="shutter" id="cards"></dl>
+  <section class="panel" aria-labelledby="chart-title">
+    <div class="panel-head">
+      <h2 id="chart-title">กิจกรรมแยกตามประเภท</h2>
+      <div class="switch" role="group" aria-label="หน่วยของกราฟ">
+        <button type="button" data-unit="count" aria-pressed="true">จำนวนครั้ง</button>
+        <button type="button" data-unit="hours" aria-pressed="false">ชั่วโมง</button>
+      </div>
+    </div>
+    <ul class="key"><li><i></i>ผู้เข้าร่วม</li><li><i class="lead"></i>วิทยากรหรือผู้จัด</li></ul>
+    <div id="chart"></div>
+    <p class="readout" id="readout" aria-live="polite"></p>
+    <details><summary>ดูกราฟเป็นตาราง</summary>
+      <table><thead><tr><th scope="col">ประเภท</th><th scope="col" class="num">ครั้ง</th><th scope="col" class="num">ชั่วโมง</th></tr></thead><tbody id="chart-table"></tbody></table>
+    </details>
+  </section>
+</div>
 <div id="list" hidden>
+  <h2 class="list-title" id="list-title">รายการกิจกรรม</h2>
   <form class="filters" id="filters">
     <label>ประเภท<select name="type"></select></label>
     <label>ปี (ค.ศ.)<select name="year"></select></label>

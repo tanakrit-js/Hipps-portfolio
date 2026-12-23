@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>แฟ้มผลงาน</title>
-<meta name="description" content="สรุปกิจกรรมการอบรม การประชุม และงานวิทยากร">
+<title>ธนกฤต | แฟ้มผลงาน HiPPS</title>
+<meta name="description" content="ผลงานและเส้นทางสั่งสมประสบการณ์ 84 เดือนของธนกฤต ข้าราชการผู้มีผลสัมฤทธิ์สูง (HiPPS)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23275484' d='M1 1h14v4H1zM1 6h14v4H1z'/%3E%3Cpath fill='%23b06378' d='M1 11h14v4H1z'/%3E%3C/svg%3E">
 <script>try{document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script>
 <link rel="stylesheet" href="css/style.css">
@@ -12,7 +12,7 @@
 </head>
 <body>
 <header class="wrap top">
-  <a class="name" href="./">แฟ้มผลงาน</a>
+  <a class="name" href="./">ธนกฤต</a>
   <nav aria-label="เมนูหลัก">
     <a href="./" aria-current="page">หน้าหลัก</a>
     <a href="activities.html">กิจกรรม</a>
@@ -20,26 +20,26 @@
   <button type="button" id="theme">โหมดมืด</button>
 </header>
 <main class="wrap">
-<div class="intro"><h1>สรุปผลงาน</h1><p id="period"></p></div>
-<p class="message" id="message" role="alert" hidden></p>
-<div id="home" hidden>
-  <dl class="shutter" id="cards"></dl>
-  <section class="panel" aria-labelledby="chart-title">
-    <div class="panel-head">
-      <h2 id="chart-title">กิจกรรมแยกตามประเภท</h2>
-      <div class="switch" role="group" aria-label="หน่วยของกราฟ">
-        <button type="button" data-unit="count" aria-pressed="true">จำนวนครั้ง</button>
-        <button type="button" data-unit="hours" aria-pressed="false">ชั่วโมง</button>
-      </div>
-    </div>
-    <ul class="key"><li><i></i>ผู้เข้าร่วม</li><li><i class="lead"></i>วิทยากรหรือผู้จัด</li></ul>
-    <div id="chart"></div>
-    <p class="readout" id="readout" aria-live="polite"></p>
-    <details><summary>ดูกราฟเป็นตาราง</summary>
-      <table><thead><tr><th scope="col">ประเภท</th><th scope="col" class="num">ครั้ง</th><th scope="col" class="num">ชั่วโมง</th></tr></thead><tbody id="chart-table"></tbody></table>
-    </details>
-  </section>
+<div class="hero">
+<p class="who">ธนกฤต ข้าราชการผู้มีผลสัมฤทธิ์สูง (HiPPS)</p>
+<h1>ทำให้ข้อมูลและภูมิปัญญา<span class="nb">การแพทย์แผนไทย</span> <span class="nb">ใช้งานได้จริง</span><span class="nb">ด้วยเครื่องมือดิจิทัล</span></h1>
+<p class="lede">สังกัดสถาบันการแพทย์แผนไทย กรมการแพทย์แผนไทยและการแพทย์ทางเลือก ปัจจุบันหมุนเวียนอยู่ที่กลุ่มงานติดตามประเมินผลและคลังข้อมูลสุขภาพ</p>
 </div>
+<p class="message" id="message" role="alert" hidden></p>
+<section class="frame" id="frame" hidden aria-labelledby="ft"><div class="frame-head"><h2 id="ft">เส้นทางสั่งสมประสบการณ์ 84 เดือน</h2><p id="prog"></p></div><div id="grid"></div>
+<ul class="key"><li><i class="d"></i>ผ่านแล้ว</li><li><i class="n"></i>กำลังปฏิบัติ</li><li><i></i>ยังไม่ถึง</li></ul><p class="say" id="say" aria-live="polite"></p></section>
+<section class="block" id="works"><h2>ผลงานเด่น</h2><p class="sub">งานที่ลงมือทำเองหรือมีหน้าที่รับผิดชอบชัดเจน</p>
+<article class="work big"><div><h3>Dashboard ระบบฝึกอบรมของกรม</h3><p class="meta">ผู้พัฒนา, 27 พ.ย. – 17 ธ.ค. 2026</p><p class="links"><a href="https://dtam-mooc-dashboard.vercel.app">เปิด Dashboard</a><a href="https://ittm.dtam.moph.go.th/index.php/e-learning">หน้า E-learning ของสถาบันฯ</a></p></div>
+<dl><dt>ปัญหา</dt><dd>ข้อมูลการอบรมออนไลน์และการอบรมของกรมยังไม่มีหน้าสรุปให้เห็นภาพรวม</dd><dt>สิ่งที่ทำ</dt><dd>พัฒนาเว็บหลายหน้าที่เชื่อมกับ Google Sheet ไฟล์เดียว แก้ที่ชีตแล้วเว็บเห็นข้อมูลล่าสุด และแสดงเฉพาะข้อมูลสรุปตาม PDPA</dd><dt>ผลลัพธ์</dt><dd class="res">ใช้งานจริงบนเว็บสถาบันฯ รวมข้อมูล 49 หลักสูตร ทั้งผู้เรียนออนไลน์ 10,995 คน และผู้เข้าอบรม 52,749 คน ไว้ในที่เดียว</dd></dl></article>
+<article class="work first"><div><h3>คำตอบของประเทศไทยในแบบสอบถามการแพทย์ดั้งเดิมระดับภูมิภาค</h3><p class="meta">ผู้รวบรวมและเรียบเรียง, 1–3 ธ.ค. 2026</p></div>
+<dl><dt>ปัญหา</dt><dd>การวิเคราะห์สถานการณ์การแพทย์ดั้งเดิมในบริการปฐมภูมิ ภูมิภาค SEARO และ WPRO ต้องใช้ข้อมูลจากประเทศไทย</dd><dt>สิ่งที่ทำ</dt><dd>สืบค้นข้อมูลจาก 5 แหล่ง เช่น HDC และ สปสช. แล้วเขียนคำตอบเป็นภาษาอังกฤษ</dd><dt>ผลลัพธ์</dt><dd class="res">ร่างแรกครบ 34 ข้อ 9 หมวด ภายใน 3 วัน</dd></dl></article>
+<article class="work"><div><h3>ตรวจทานตำรับยาใบลานที่ AI อ่านไม่ผ่านเกณฑ์</h3><p class="meta">ผู้ตรวจทาน, 18 ธ.ค. 2026</p></div>
+<dl><dt>ปัญหา</dt><dd>ระบบ DTAM Bailanai ถ่ายถอดคัมภีร์ใบลานบางตำรับได้ไม่ถึงเกณฑ์ความถูกต้อง</dd><dt>สิ่งที่ทำ</dt><dd>เทียบกับภาพคัมภีร์ แล้วแก้ทั้งคำถ่ายถอดและคำอ่านปัจจุบัน</dd><dt>ผลลัพธ์</dt><dd class="res">ตรวจทาน 20 ตำรับ</dd></dl></article>
+<article class="work"><div><h3>หลักสูตรปัญญ์พัฒน์ Academy</h3><p class="meta">ผู้ช่วยเลขานุการ ส่วนเทคโนโลยี, 15 ธ.ค. 2026</p><p class="links"><a href="https://panpat.dtam.moph.go.th">เปิดเว็บไซต์ปัญญ์พัฒน์</a></p></div>
+<dl><dt>โจทย์</dt><dd>กรมตั้งคณะกรรมการอำนวยการเพื่อกำหนดทิศทางหลักสูตรพัฒนาผู้ประกอบการ</dd><dt>สิ่งที่ทำ</dt><dd>ดูแลเทคโนโลยีของการประชุมทั้งในห้องและ Zoom และร่วมตรวจสอบการพัฒนาเว็บไซต์</dd><dt>ผลลัพธ์</dt><dd class="res">ประชุมครั้งที่ 1/2570 ติดตามความก้าวหน้า 6 หลักสูตร</dd></dl></article>
+<div class="two"><div><h3>สอนการแพทย์แผนไทยเป็นภาษาอังกฤษ</h3><p>วิทยากร 6 ชั่วโมงให้ผู้เรียนชาวต่างชาติ ที่วิทยาลัยพยาบาลบรมราชชนนี กรุงเทพ, 16 พ.ย. 2026</p></div><div><h3>นวัตกรรม “อยู่ไฟ” ใน DTAM Digital Hackathon</h3><p>ร่วมพัฒนานวัตกรรมดิจิทัลและ AI ด้านการแพทย์แผนไทย 3 วัน, 28–30 ต.ค. 2026</p></div></div>
+</section>
+<section class="panel totals" id="totals" hidden aria-label="สรุปกิจกรรม"><p><b id="n"></b>กิจกรรม</p><p><b id="h"></b>ชั่วโมงสะสม</p><a class="btn" href="activities.html">ดูกิจกรรมทั้งหมด</a></section>
 </main>
 <footer class="wrap">ข้อมูล ณ วันที่ <span id="exported">–</span></footer>
 <noscript><p class="wrap">เปิดใช้ JavaScript เพื่อดูข้อมูลในหน้านี้</p></noscript>

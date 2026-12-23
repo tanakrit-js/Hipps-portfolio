@@ -34,7 +34,7 @@ function setupTheme() {
   label();
 }
 
-function home(items, types, isLead) {
+function summary(items, types, isLead) {
   const lead = items.filter(isLead), next = items.filter(isNext), noHours = items.filter((a) => a.hours == null);
   if (items.length) {
     const first = items.reduce((a, b) => (a.start < b.start ? a : b)), last = items.reduce((a, b) => (a.end > b.end ? a : b));
@@ -138,23 +138,71 @@ function activities(items, types, isLead) {
   $("#order").addEventListener("click", () => { newest = !newest; render(); });
   render();
   $("#list").hidden = false;
+  if (query.get("type")) $("#list-title").scrollIntoView();
+}
+
+// เส้นทางหมุนเวียน: หน่วยงานเรียงต่อกันตามจำนวนเดือน แสดงแถวละ 1 ปีงบประมาณ (ต.ค.–ก.ย.)
+function rotation(data) {
+  const [startY, startM] = data.start.split("-").map(Number), [y, m] = TODAY.split("-").map(Number);
+  const now = (y - startY) * 12 + m - startM, total = data.units.reduce((s, u) => s + u.months, 0);
+  const month = (i) => { const k = startM - 1 + i; return `${MONTHS[k % 12]} ${startY + 543 + Math.floor(k / 12)}`; };
+  $("#ft").textContent = `เส้นทางสั่งสมประสบการณ์ ${total} เดือน`;
+  $("#prog").textContent = `เดือนที่ ${Math.min(Math.max(now + 1, 0), total)} จาก ${total}`;
+  const rows = Array.from({ length: Math.ceil(total / 12) }, (_, i) =>
+    el("div", { className: "fy" }, el("span", { textContent: startY + 544 + i, title: "ปีงบประมาณ" })));
+  const select = (u, a, b, status) => {
+    document.querySelectorAll(".unit").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.no === u.no)));
+    $("#say").replaceChildren(el("b", { textContent: u.name }), `${month(a)} ถึง ${month(b)}, ${u.months} เดือน, ${status}`);
+  };
+  let at = 0, current = null;
+  for (const u of data.units) {
+    const a = at, b = at + u.months - 1;
+    at = b + 1;
+    const [cls, status] = b < now ? ["done", "ผ่านแล้ว"] : a <= now ? ["now", "กำลังปฏิบัติ"] : ["", "ยังไม่ถึง"];
+    for (let p = a; p <= b;) {
+      const row = Math.floor(p / 12), end = Math.min(b, row * 12 + 11);
+      const unit = el("button", { type: "button", className: `unit ${cls}`, textContent: u.short, onclick: () => select(u, a, b, status) });
+      unit.style.gridColumn = `${p % 12 + 2} / span ${end - p + 1}`;
+      unit.dataset.no = u.no;
+      unit.setAttribute("aria-label", `${u.name}, ${status}`);
+      unit.setAttribute("aria-pressed", "false");
+      rows[row].append(unit);
+      p = end + 1;
+    }
+    if (cls === "now") current = () => select(u, a, b, status);
+  }
+  $("#grid").append(...rows);
+  if (current) current();
+  $("#frame").hidden = false;
+}
+
+async function load(path) {
+  const res = await fetch(path, { cache: "no-cache" });
+  if (!res.ok) throw new Error(`${path}: ${res.status}`);
+  return res.json();
 }
 
 async function main() {
   setupTheme();
   try {
-    const res = await fetch("data/activities.json", { cache: "no-cache" });
-    if (!res.ok) throw new Error(res.status);
-    const data = await res.json();
+    const [data, route] = await Promise.all([load("data/activities.json"), $("#frame") ? load("data/rotation.json") : null]);
     const items = data.activities.filter((a) => a.public !== false);
     // ประเภทใหม่ที่ไม่อยู่ในรายการ ให้ต่อท้ายเพื่อไม่ให้ยอดรวมหาย
     const types = [...new Set([...data.types, ...items.map((a) => a.type)])];
     const isLead = (a) => data.leadRoles.includes(a.role);
     $("#exported").textContent = fmtDate(data.exported);
-    ($("#home") ? home : activities)(items, types, isLead);
+    if (route) {
+      rotation(route);
+      $("#n").textContent = num(items.length);
+      $("#h").textContent = num(hours(items));
+      $("#totals").hidden = false;
+    } else {
+      summary(items, types, isLead);
+      activities(items, types, isLead);
+    }
   } catch (err) {
     console.error(err);
-    $("#message").textContent = "โหลดข้อมูลกิจกรรมไม่ได้ ตรวจอินเทอร์เน็ตแล้วโหลดหน้านี้ใหม่";
+    $("#message").textContent = "โหลดข้อมูลไม่ได้ ตรวจอินเทอร์เน็ตแล้วโหลดหน้านี้ใหม่";
     $("#message").hidden = false;
   }
 }
