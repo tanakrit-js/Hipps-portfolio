@@ -76,8 +76,8 @@ button:active,.btn:active,.switch [aria-pressed=true]{transform:translateY(3px);
 .say span{color:var(--screen-2);font-size:.9375rem}
 .tape{position:relative;height:14px;background:repeating-linear-gradient(90deg,#808486 0 1px,transparent 1px calc(100%/84))}
 .tape i{position:absolute;inset-block:0;background:#c595a7;transition:left .2s ease-out,width .2s ease-out}
-#grid{margin-top:1rem;min-height:calc(7*3.125rem)}
-.fy{display:grid;grid-template-columns:3rem repeat(12,1fr);gap:5px;margin-bottom:6px}
+#grid{margin-top:.875rem;min-height:calc(7*3.125rem + 1.275rem)}
+.fy{display:grid;grid-template-columns:3rem repeat(12,minmax(0,1fr));gap:5px;margin-bottom:6px}
 .fy>span{align-self:center;font-size:.9375rem}
 .unit{padding:0;min-width:0;font-size:.9375rem;border-radius:5px}
 .unit.done{background:#4d5a4c;color:var(--on);border-color:#293d31;box-shadow:0 3px 0 #293d31}
@@ -159,6 +159,33 @@ thead th{border-bottom-color:var(--edge);white-space:nowrap}
 .empty{padding:2rem 0;text-align:center}
 footer{display:flex;flex-wrap:wrap;gap:0 2rem;justify-content:space-between;align-items:center;padding-block:1rem 2.5rem;color:var(--ink-2);font-size:.9375rem}
 
+/* ไมโครกราฟิก: ขีด จุด และมาตราส่วนที่นับจากข้อมูลจริง */
+.micro{display:grid;gap:.875rem;margin:1.125rem 0 1rem;font-size:.8125rem;line-height:1.3}
+.marks{display:flex;flex-wrap:wrap;align-items:center;gap:3px;min-height:14px;color:var(--ink-2)}
+.marks span{margin-left:.5rem}
+.marks i{flex:none;width:6px;height:6px;background:var(--mark)}
+.marks.bar i{width:2px;height:12px}
+.marks.ring i{width:9px;height:9px;border:1.5px solid var(--mark);border-radius:50%;background:none}
+.marks.leaf i{width:9px;height:3px}.marks.sq{max-width:17rem}
+.marks.half i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--mark);background:linear-gradient(90deg,var(--mark) 50%,transparent 50%)}
+.ruler{position:relative;height:2.125rem;max-width:23rem;color:var(--ink-2);--tick:var(--edge);background:repeating-linear-gradient(90deg,var(--tick) 0 1px,transparent 1px calc(100%/92)) 0 0/100% 6px no-repeat}
+.ruler span{position:absolute;top:0;padding:.75rem 0 0 .3125rem;border-left:1px solid var(--ink-2);height:1.75rem}
+.ruler i{position:absolute;top:0;height:10px;min-width:4px;background:var(--mark)}
+.tile{position:relative;--mark:var(--join)}
+.tile.hot{--mark:#fbfcfc}.tile.hot .marks,.tile.hot .ruler{color:inherit}.tile.hot .ruler{--tick:#e6c9d1}.tile.hot .ruler span{border-color:#fbfcfc}
+/* กากบาทที่จุดตัดของช่อง */
+.tile::before{content:"";position:absolute;left:.625rem;top:.625rem;width:9px;height:9px;background:linear-gradient(var(--edge) 0 0) center/100% 1px no-repeat,linear-gradient(var(--edge) 0 0) center/1px 100% no-repeat}
+.tile.hot::before{background:linear-gradient(#fbfcfc 0 0) center/100% 1px no-repeat,linear-gradient(#fbfcfc 0 0) center/1px 100% no-repeat}
+.unit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;line-height:1.1}
+.pips{display:flex;gap:3px}
+.pips i{width:4px;height:4px;border-radius:50%;box-shadow:inset 0 0 0 1px currentColor;opacity:.7}
+.pips i.on{background:currentColor;opacity:1}
+.months{margin-bottom:.375rem}.months>span{font-size:.75rem;line-height:1.2;text-align:center;color:var(--ink-2);white-space:nowrap}
+.scale{display:grid;grid-template-columns:repeat(7,1fr);margin-top:.25rem;font-size:.75rem;line-height:1.3;color:var(--screen-2);font-variant-numeric:tabular-nums}
+.shutter .marks{order:3;margin-top:auto;padding-top:.75rem;align-content:start;font-size:0;--mark:var(--edge)}
+.shutter .marks .on{background:var(--join)}.shutter>div:last-child .on{background:var(--lead)}
+td .marks{justify-content:flex-end;margin-top:.25rem;min-height:8px;gap:2px;--mark:var(--edge);flex-wrap:nowrap}td .marks.bar i{height:7px}td .marks .on{background:var(--ink-2)}
+
 @media (max-width:64rem){
   .hero{grid-template-columns:1fr;gap:2.25rem;padding-block:2rem}.device{max-width:40rem;width:100%}
   .lead-work{grid-template-columns:1fr;gap:1.75rem}
@@ -169,7 +196,8 @@ footer{display:flex;flex-wrap:wrap;gap:0 2rem;justify-content:space-between;alig
   .top{gap:1rem}.top nav{gap:1rem}
   .hero{padding-block:1.25rem 1.5rem}.cta .btn{flex:1 1 8rem}
   .device{padding:1rem .75rem}.device-head p{flex:1 0 100%}.say{min-height:7rem}
-  .fy{grid-template-columns:2.5rem repeat(12,1fr);gap:3px;margin-bottom:6px}
+  .fy{grid-template-columns:2.5rem repeat(12,minmax(0,1fr));gap:3px;margin-bottom:6px}
+  .pips{gap:2px}.pips i{width:3px;height:3px;box-shadow:none;background:currentColor;opacity:.35}.pips i.on{opacity:1}.months>span{text-align:left;visibility:hidden}.months>span:nth-child(3n+2){visibility:visible}td .marks{margin:0;justify-content:flex-start}
   .controls{gap:.625rem}.controls button{padding-inline:.75rem}
   .tile{grid-column:1/-1;padding:1.25rem 1rem}.wide-work h3{font-size:1.5rem}
   .lead-work dl div{grid-template-columns:1fr}
