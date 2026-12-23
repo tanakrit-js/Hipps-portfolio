@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>กิจกรรม | แฟ้มผลงาน</title>
+<meta name="description" content="สรุปกิจกรรมการอบรม การประชุม และงานวิทยากร">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23275484' d='M1 1h14v4H1zM1 6h14v4H1z'/%3E%3Cpath fill='%23b06378' d='M1 11h14v4H1z'/%3E%3C/svg%3E">
+<script>try{document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<header class="wrap top">
+  <a class="name" href="./">แฟ้มผลงาน</a>
+  <nav aria-label="เมนูหลัก">
+    <a href="./">หน้าหลัก</a>
+    <a href="activities.html" aria-current="page">กิจกรรม</a>
+  </nav>
+  <button type="button" id="theme">โหมดมืด</button>
+</header>
+<main class="wrap">
+<div class="intro"><h1>กิจกรรม</h1></div>
+<p class="message" id="message" role="alert" hidden></p>
+<div id="list" hidden>
+  <form class="filters" id="filters">
+    <label>ประเภท<select name="type"></select></label>
+    <label>ปี (ค.ศ.)<select name="year"></select></label>
+    <button type="button" id="order"></button>
+    <output id="count"></output>
+  </form>
+  <section class="panel" aria-label="รายการกิจกรรม">
+    <table class="list"><thead><tr><th scope="col" id="date-head">วันที่</th><th scope="col">ชื่อกิจกรรม</th><th scope="col">ประเภท</th><th scope="col">บทบาท</th><th scope="col" class="num">ชั่วโมง</th><th scope="col">สถานะ</th></tr></thead><tbody id="rows"></tbody></table>
+    <p class="empty" id="empty" hidden>ไม่มีกิจกรรมที่ตรงกับตัวกรองนี้ ลองเลือกประเภทหรือปีอื่น</p>
+  </section>
+</div>
+</main>
+<footer class="wrap">ข้อมูล ณ วันที่ <span id="exported">–</span></footer>
+<noscript><p class="wrap">เปิดใช้ JavaScript เพื่อดูข้อมูลในหน้านี้</p></noscript>
+</body>
+</html>

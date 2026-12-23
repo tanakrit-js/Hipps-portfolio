@@ -1,0 +1,161 @@
+"use strict";
+const $ = (s) => document.querySelector(s);
+const MONTHS = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+// วันที่ปัจจุบันตามเวลาไทย รูปแบบ YYYY-MM-DD
+const TODAY = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangkok" }).format(new Date());
+
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+function fmtDate(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+}
+function fmtRange(a) {
+  if (a.start === a.end) return fmtDate(a.start);
+  return a.start.slice(0, 7) === a.end.slice(0, 7)
+    ? `${Number(a.start.slice(8))}–${fmtDate(a.end)}`
+    : `${fmtDate(a.start)} – ${fmtDate(a.end)}`;
+}
+const num = (n) => n.toLocaleString("th-TH-u-nu-latn", { maximumFractionDigits: 1 });
+const hours = (list) => list.reduce((sum, a) => sum + (a.hours ?? 0), 0);
+const isNext = (a) => a.end >= TODAY;
+
+function setupTheme() {
+  const root = document.documentElement, button = $("#theme");
+  const label = () => { button.textContent = root.dataset.theme === "dark" ? "โหมดสว่าง" : "โหมดมืด"; };
+  button.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.theme = root.dataset.theme; } catch {}
+    label();
+  });
+  label();
+}
+
+function home(items, types, isLead) {
+  const lead = items.filter(isLead), next = items.filter(isNext), noHours = items.filter((a) => a.hours == null);
+  if (items.length) {
+    const first = items.reduce((a, b) => (a.start < b.start ? a : b)), last = items.reduce((a, b) => (a.end > b.end ? a : b));
+    $("#period").textContent = `${fmtDate(first.start)} ถึง ${fmtDate(last.end)}`;
+  }
+  const card = (label, value, unit, note) => el("div", {}, el("dt", { textContent: label }),
+    el("dd", {}, value, el("small", { textContent: unit })), ...(note ? [el("dd", { className: "note", textContent: note })] : []));
+  $("#cards").append(
+    card("กิจกรรมทั้งหมด", num(items.length), "ครั้ง", next.length && `รวม ${next.length} ครั้งที่ยังไม่เสร็จ`),
+    card("ชั่วโมงสะสม", num(hours(items)), "ชม.", noHours.length && `ไม่รวม ${noHours.length} ครั้งที่ไม่ได้ระบุชั่วโมง`),
+    card("เป็นวิทยากรหรือผู้จัด", num(lead.length), "ครั้ง"));
+
+  const groups = types.map((type) => ({ type, list: items.filter((a) => a.type === type).sort((a, b) => isLead(b) - isLead(a) || a.start.localeCompare(b.start)) }));
+  const hint = "เลือกแถบสีเพื่อดูว่าเป็นกิจกรรมใด แต่ละช่องคือ 1 กิจกรรม";
+  let pinned = null;
+  const show = (a) => {
+    const out = $("#readout");
+    out.replaceChildren();
+    if (!a) return out.append(el("span", { textContent: hint }));
+    out.append(el("b", { textContent: a.title }), el("span", { textContent: `${fmtRange(a)}, ${a.role}, ${a.hours == null ? "ไม่ได้ระบุชั่วโมง" : num(a.hours) + " ชั่วโมง"}` }));
+  };
+  function draw(unit) {
+    pinned = null; show(null);
+    const size = (a) => (unit === "count" ? 1 : a.hours ?? 0);
+    const total = (g) => g.list.reduce((s, a) => s + size(a), 0);
+    const max = Math.max(1, ...groups.map(total));
+    $("#chart").replaceChildren(...groups.map((g) => {
+      const track = el("div", { className: "track" }), sum = total(g);
+      if (!g.list.length) track.append(el("span", { className: "none", textContent: "ยังไม่มี" }));
+      else {
+        const bar = el("div", { className: "bar" });
+        bar.style.width = `calc((100% - 4rem) * ${sum / max})`;
+        for (const a of g.list.filter(size)) {
+          const slat = el("button", { type: "button", className: "slat" + (isLead(a) ? " lead" : "") });
+          slat.style.flexGrow = size(a);
+          slat.setAttribute("aria-label", `${a.title}, ${a.role}`);
+          slat.setAttribute("aria-pressed", "false");
+          slat.onmouseenter = slat.onfocus = () => show(a);
+          slat.onmouseleave = slat.onblur = () => show(pinned);
+          slat.onclick = () => {
+            pinned = pinned === a ? null : a;
+            document.querySelectorAll(".slat").forEach((s) => s.setAttribute("aria-pressed", String(s === slat && pinned === a)));
+            show(a);
+          };
+          bar.append(slat);
+        }
+        track.append(bar, el("span", { className: "val", textContent: num(sum) }));
+      }
+      const name = g.list.length ? el("a", { href: `activities.html?type=${encodeURIComponent(g.type)}`, textContent: g.type }) : el("span", { textContent: g.type });
+      return el("div", { className: "row" }, name, track);
+    }));
+  }
+  const buttons = document.querySelectorAll("[data-unit]");
+  buttons.forEach((b) => b.addEventListener("click", () => {
+    buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    draw(b.dataset.unit);
+  }));
+  draw("count");
+  $("#chart-table").append(...groups.map((g) => el("tr", {}, el("th", { scope: "row", textContent: g.type }),
+    el("td", { className: "num", textContent: num(g.list.length) }), el("td", { className: "num", textContent: num(hours(g.list)) }))));
+  $("#home").hidden = false;
+}
+
+function activities(items, types, isLead) {
+  const form = $("#filters"), query = new URLSearchParams(location.search);
+  const years = [...new Set(items.flatMap((a) => [a.start.slice(0, 4), a.end.slice(0, 4)]))].sort().reverse();
+  const fill = (select, all, values) => {
+    select.append(new Option(all, ""), ...values.map((v) => new Option(v, v)));
+    if (values.includes(query.get(select.name))) select.value = query.get(select.name);
+  };
+  fill(form.elements.type, "ทุกประเภท", types);
+  fill(form.elements.year, "ทุกปี", years);
+  let newest = query.get("sort") !== "asc";
+  function render() {
+    const type = form.elements.type.value, year = form.elements.year.value;
+    const list = items.filter((a) => (!type || a.type === type) && (!year || a.start.startsWith(year) || a.end.startsWith(year)))
+      .sort((a, b) => a.start.localeCompare(b.start) * (newest ? -1 : 1));
+    $("#rows").replaceChildren(...list.map((a) => {
+      const cell = (label, className, ...kids) => { const td = el("td", { className }, ...kids); if (label) td.dataset.label = label; return td; };
+      return el("tr", {},
+        cell("", "date", fmtRange(a)),
+        cell("", "title", a.title, el("span", { className: "org", textContent: a.organizer })),
+        cell("ประเภท", "", a.type),
+        cell("บทบาท", "role", el("span", {}, el("i", { className: isLead(a) ? "lead" : "" }), a.role)),
+        cell("ชั่วโมง", "num", a.hours == null ? "–" : num(a.hours)),
+        cell("สถานะ", "", el("span", { className: "tag" + (isNext(a) ? " next" : ""), textContent: !isNext(a) ? "เสร็จแล้ว" : a.start <= TODAY ? "วันนี้" : "กำลังจะถึง" })));
+    }));
+    $("#count").textContent = `${num(list.length)} กิจกรรม ${num(hours(list))} ชั่วโมง`;
+    $("#order").textContent = newest ? "เรียงจากใหม่ไปเก่า" : "เรียงจากเก่าไปใหม่";
+    $("#date-head").setAttribute("aria-sort", newest ? "descending" : "ascending");
+    $("#empty").hidden = list.length > 0;
+    $(".list").hidden = !list.length;
+    const q = new URLSearchParams();
+    if (type) q.set("type", type);
+    if (year) q.set("year", year);
+    if (!newest) q.set("sort", "asc");
+    history.replaceState(null, "", location.pathname + (q.size ? "?" + q : ""));
+  }
+  form.addEventListener("change", render);
+  form.addEventListener("submit", (e) => e.preventDefault());
+  $("#order").addEventListener("click", () => { newest = !newest; render(); });
+  render();
+  $("#list").hidden = false;
+}
+
+async function main() {
+  setupTheme();
+  try {
+    const res = await fetch("data/activities.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    const items = data.activities.filter((a) => a.public !== false);
+    // ประเภทใหม่ที่ไม่อยู่ในรายการ ให้ต่อท้ายเพื่อไม่ให้ยอดรวมหาย
+    const types = [...new Set([...data.types, ...items.map((a) => a.type)])];
+    const isLead = (a) => data.leadRoles.includes(a.role);
+    $("#exported").textContent = fmtDate(data.exported);
+    ($("#home") ? home : activities)(items, types, isLead);
+  } catch (err) {
+    console.error(err);
+    $("#message").textContent = "โหลดข้อมูลกิจกรรมไม่ได้ ตรวจอินเทอร์เน็ตแล้วโหลดหน้านี้ใหม่";
+    $("#message").hidden = false;
+  }
+}
+main();

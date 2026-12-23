@@ -5,57 +5,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>แฟ้มผลงาน</title>
 <meta name="description" content="สรุปกิจกรรมการอบรม การประชุม และงานวิทยากร">
-<link rel="stylesheet" href="css/fonts.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23275484' d='M1 1h14v4H1zM1 6h14v4H1z'/%3E%3Cpath fill='%23b06378' d='M1 11h14v4H1z'/%3E%3C/svg%3E">
+<script>try{document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script>
 <link rel="stylesheet" href="css/style.css">
+<script src="js/app.js" defer></script>
 </head>
-<body data-page="home">
-<div class="sheet">
-<header class="site-header">
-  <a class="site-name" href="index.html">แฟ้มผลงาน <span lang="en">Portfolio</span></a>
+<body>
+<header class="wrap top">
+  <a class="name" href="./">แฟ้มผลงาน</a>
   <nav aria-label="เมนูหลัก">
-    <a href="index.html" aria-current="page">หน้าหลัก</a>
+    <a href="./" aria-current="page">หน้าหลัก</a>
     <a href="activities.html">กิจกรรม</a>
-    <a href="about.html">เกี่ยวกับ</a>
   </nav>
+  <button type="button" id="theme">โหมดมืด</button>
 </header>
-<main>
-  <div class="page-head">
-    <h1>สรุปผลงาน <span lang="en">Work summary</span></h1>
-    <p id="period"></p>
-  </div>
-  <p class="message" id="message" role="status" hidden></p>
-
-  <div id="summary" hidden>
-    <dl class="cards" id="cards"></dl>
-
-    <section aria-labelledby="chart-title">
-      <div class="section-head">
-        <h2 id="chart-title">กิจกรรมแยกตามประเภท <span lang="en">Activities by type</span></h2>
-        <ul class="key">
-          <li>1 ขีด = 1 กิจกรรม</li>
-          <li><span class="swatch led" aria-hidden="true"></span>วิทยากรหรือผู้จัด</li>
-          <li><span class="swatch" aria-hidden="true"></span>ผู้เข้าร่วม</li>
-          <li><span class="swatch selected" aria-hidden="true"></span>กำลังเลือก</li>
-        </ul>
+<main class="wrap">
+<div class="intro"><h1>สรุปผลงาน</h1><p id="period"></p></div>
+<p class="message" id="message" role="alert" hidden></p>
+<div id="home" hidden>
+  <dl class="shutter" id="cards"></dl>
+  <section class="panel" aria-labelledby="chart-title">
+    <div class="panel-head">
+      <h2 id="chart-title">กิจกรรมแยกตามประเภท</h2>
+      <div class="switch" role="group" aria-label="หน่วยของกราฟ">
+        <button type="button" data-unit="count" aria-pressed="true">จำนวนครั้ง</button>
+        <button type="button" data-unit="hours" aria-pressed="false">ชั่วโมง</button>
       </div>
-      <div class="timeline" id="timeline">
-        <div class="axis" id="axis" aria-hidden="true"></div>
-      </div>
-      <div class="readout" id="readout" aria-hidden="true"></div>
-    </section>
-
-    <details>
-      <summary>ดูกราฟเป็นตาราง</summary>
-      <table class="compact">
-        <thead><tr><th scope="col">ประเภท</th><th scope="col" class="num">ครั้ง</th><th scope="col" class="num">ชั่วโมง</th></tr></thead>
-        <tbody id="chart-table"></tbody>
-      </table>
+    </div>
+    <ul class="key"><li><i></i>ผู้เข้าร่วม</li><li><i class="lead"></i>วิทยากรหรือผู้จัด</li></ul>
+    <div id="chart"></div>
+    <p class="readout" id="readout" aria-live="polite"></p>
+    <details><summary>ดูกราฟเป็นตาราง</summary>
+      <table><thead><tr><th scope="col">ประเภท</th><th scope="col" class="num">ครั้ง</th><th scope="col" class="num">ชั่วโมง</th></tr></thead><tbody id="chart-table"></tbody></table>
     </details>
-  </div>
-</main>
-<footer>ข้อมูล ณ วันที่ <span data-exported>–</span> <span lang="en">Data as of</span></footer>
-<noscript><p class="message">หน้านี้ต้องเปิดใช้ JavaScript เพื่อแสดงข้อมูล</p></noscript>
+  </section>
 </div>
-<script src="js/app.js"></script>
+</main>
+<footer class="wrap">ข้อมูล ณ วันที่ <span id="exported">–</span></footer>
+<noscript><p class="wrap">เปิดใช้ JavaScript เพื่อดูข้อมูลในหน้านี้</p></noscript>
 </body>
 </html>
