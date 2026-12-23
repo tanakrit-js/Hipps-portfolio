@@ -34,36 +34,18 @@ function setupTheme() {
   label();
 }
 
-// ไมโครกราฟิก: ทุกขีดและทุกจุดนับจากข้อมูลจริง
-const marks = (n, on = () => false) => Array.from({ length: n }, (_, i) => el("i", { className: on(i) ? "on" : "" }));
-function micro() {
-  const day = (iso) => Date.parse(iso) / 864e5, first = day("2026-10-01"), span = day("2027-01-01") - first;
-  document.querySelectorAll(".marks").forEach((m) => m.prepend(...marks(Number(m.dataset.n))));
-  document.querySelectorAll(".ruler").forEach((r) => {
-    const range = el("i"), from = day(r.dataset.from), to = day(r.dataset.to) + 1;
-    range.style.left = `${(from - first) / span * 100}%`;
-    range.style.width = `${(to - from) / span * 100}%`;
-    r.append(range, ...["2026-10-01", "2026-11-01", "2026-12-01"].map((d, k) => {
-      const label = el("span", { textContent: MONTHS[9 + k] });
-      label.style.left = `${(day(d) - first) / span * 100}%`;
-      return label;
-    }));
-  });
-}
-
 function summary(items, types, isLead) {
   const lead = items.filter(isLead), next = items.filter(isNext), noHours = items.filter((a) => a.hours == null);
   if (items.length) {
     const first = items.reduce((a, b) => (a.start < b.start ? a : b)), last = items.reduce((a, b) => (a.end > b.end ? a : b));
     $("#period").textContent = `${fmtDate(first.start)} ถึง ${fmtDate(last.end)}`;
   }
-  const card = (label, value, unit, note, count, on) => el("div", {}, el("dt", { textContent: label }),
-    el("dd", {}, value, el("small", { textContent: unit })), ...(note ? [el("dd", { className: "note", textContent: note })] : []),
-    el("dd", { className: "marks bar", ariaHidden: "true" }, ...marks(count, on)));
+  const card = (label, value, unit, note) => el("div", {}, el("dt", { textContent: label }),
+    el("dd", {}, value, el("small", { textContent: unit })), ...(note ? [el("dd", { className: "note", textContent: note })] : []));
   $("#cards").append(
-    card("กิจกรรมทั้งหมด", num(items.length), "ครั้ง", next.length && `รวม ${next.length} ครั้งที่ยังไม่เสร็จ`, items.length, (i) => i < items.length - next.length),
-    card("ชั่วโมงสะสม", num(hours(items)), "ชม.", noHours.length && `ไม่รวม ${noHours.length} ครั้งที่ไม่ได้ระบุชั่วโมง`, Math.round(hours(items)), () => true),
-    card("เป็นวิทยากรหรือผู้จัด", num(lead.length), "ครั้ง", "", items.length, (i) => i < lead.length));
+    card("กิจกรรมทั้งหมด", num(items.length), "ครั้ง", next.length && `รวม ${next.length} ครั้งที่ยังไม่เสร็จ`),
+    card("ชั่วโมงสะสม", num(hours(items)), "ชม.", noHours.length && `ไม่รวม ${noHours.length} ครั้งที่ไม่ได้ระบุชั่วโมง`),
+    card("เป็นวิทยากรหรือผู้จัด", num(lead.length), "ครั้ง"));
 
   const groups = types.map((type) => ({ type, list: items.filter((a) => a.type === type).sort((a, b) => isLead(b) - isLead(a) || a.start.localeCompare(b.start)) }));
   const hint = "เลือกแถบสีเพื่อดูว่าเป็นกิจกรรมใด แต่ละช่องคือ 1 กิจกรรม";
@@ -137,7 +119,7 @@ function activities(items, types, isLead) {
         cell("", "title", a.title, el("span", { className: "org", textContent: a.organizer })),
         cell("ประเภท", "", a.type),
         cell("บทบาท", "role", el("span", {}, el("i", { className: isLead(a) ? "lead" : "" }), a.role)),
-        cell("ชั่วโมง", "num", a.hours == null ? "–" : num(a.hours), el("span", { className: "marks bar", ariaHidden: "true" }, ...marks(Math.ceil(a.hours ?? 0), (i) => i + 1 <= a.hours))),
+        cell("ชั่วโมง", "num", a.hours == null ? "–" : num(a.hours)),
         cell("สถานะ", "", el("span", { className: "tag" + (isNext(a) ? " next" : ""), textContent: !isNext(a) ? "เสร็จแล้ว" : a.start <= TODAY ? "วันนี้" : "กำลังจะถึง" })));
     }));
     $("#count").textContent = `${num(list.length)} กิจกรรม ${num(hours(list))} ชั่วโมง`;
@@ -164,18 +146,13 @@ function rotation(data) {
   const [startY, startM] = data.start.split("-").map(Number), [y, m] = TODAY.split("-").map(Number);
   const now = (y - startY) * 12 + m - startM, total = data.units.reduce((s, u) => s + u.months, 0);
   const month = (i) => { const k = startM - 1 + i; return `${MONTHS[k % 12]} ${startY + 543 + Math.floor(k / 12)}`; };
-  $("#ft").textContent = `เส้นทางสั่งสมประสบการณ์ ${total} เดือน`;
+  $("#ft").textContent = `เส้นทาง ${total} เดือน`;
   $("#prog").textContent = `เดือนที่ ${Math.min(Math.max(now + 1, 0), total)} จาก ${total}`;
   const rows = Array.from({ length: Math.ceil(total / 12) }, (_, i) =>
     el("div", { className: "fy" }, el("span", { textContent: startY + 544 + i, title: "ปีงบประมาณ" })));
   const select = (u, a, b, status) => {
     document.querySelectorAll(".unit").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.no === u.no)));
     $("#say").replaceChildren(el("b", { textContent: u.name }), el("span", { textContent: `${month(a)} ถึง ${month(b)}, ${u.months} เดือน, ${status}` }));
-    const mark = $("#tape i");
-    mark.style.left = `${a / total * 100}%`;
-    mark.style.width = `${u.months / total * 100}%`;
-    $("#fader").value = current;
-    $("#fader").setAttribute("aria-valuetext", `${u.name}, ${status}`);
   };
   const picks = [];
   const pick = (i) => {
@@ -189,9 +166,7 @@ function rotation(data) {
     const [cls, status] = b < now ? ["done", "ผ่านแล้ว"] : a <= now ? ["now", "กำลังปฏิบัติ"] : ["", "ยังไม่ถึง"];
     for (let p = a; p <= b;) {
       const row = Math.floor(p / 12), end = Math.min(b, row * 12 + 11);
-      const unit = el("button", { type: "button", className: `unit ${cls}`, textContent: u.no, title: u.name, onclick: () => pick(i) });
-      const pips = el("span", { className: "pips", ariaHidden: "true" }, ...marks(end - p + 1, (k) => p + k <= now));
-      unit.append(pips);
+      const unit = el("button", { type: "button", className: `unit ${cls}`, textContent: u.short, title: u.name, onclick: () => pick(i) });
       unit.style.gridColumn = `${p % 12 + 2} / span ${end - p + 1}`;
       unit.dataset.no = u.no;
       unit.style.setProperty("--i", row);
@@ -204,10 +179,7 @@ function rotation(data) {
     $("#names").append(el("li", { className: cls }, el("b", { textContent: u.no }), el("span", { textContent: u.name }), el("small", { textContent: `${month(a)} ถึง ${month(b)}` })));
     if (cls === "now") current = i;
   }
-  $("#scale").append(...rows.map((_, i) => el("span", { textContent: startY + 544 + i })));
   $("#grid").append(el("div", { className: "fy months", ariaHidden: "true" }, el("span"), ...Array.from({ length: 12 }, (_, i) => el("span", { textContent: MONTHS[(startM - 1 + i) % 12] }))), ...rows);
-  $("#fader").max = picks.length - 1;
-  $("#fader").oninput = (e) => pick(Number(e.target.value));
   addEventListener("beforeprint", () => { $("#all").open = true; });
   $("#prev").onclick = () => pick(current - 1);
   $("#next").onclick = () => pick(current + 1);
@@ -222,7 +194,6 @@ async function load(path) {
 
 async function main() {
   setupTheme();
-  micro();
   try {
     const [data, route] = await Promise.all([load("data/activities.json"), $("#frame") ? load("data/rotation.json") : null]);
     const items = data.activities.filter((a) => a.public !== false);

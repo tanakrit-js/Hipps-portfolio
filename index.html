@@ -19,54 +19,89 @@
 </head>
 <body>
 <a class="skip" href="#main">ข้ามไปเนื้อหา</a>
-<header class="bar-top"><div class="wrap top">
+<header class="bar-top"><div class="top">
   <a class="name" href="./">ธนกฤต</a>
   <nav aria-label="เมนูหลัก">
-    <a href="./" aria-current="page">หน้าหลัก</a>
+    <a href="#works">ผลงาน</a>
+    <a href="#frame">เส้นทาง</a>
     <a href="activities.html">กิจกรรม</a>
+    <a class="wide" href="#contact">ติดต่อ</a>
   </nav>
   <button type="button" id="theme" aria-label="เปลี่ยนเป็นโหมดมืด"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500Z"/></svg></button>
 </div></header>
-<main class="wrap" id="main" tabindex="-1">
+<main id="main" tabindex="-1">
 <div class="hero">
   <div class="hero-text">
-    <p class="who"><b>ธนกฤต <span lang="en">Tanakrit Jakkasen</span></b><br>ข้าราชการผู้มีผลสัมฤทธิ์สูง (HiPPS)</p>
-    <h1>ทำให้ข้อมูลและภูมิปัญญา<span class="nb">การแพทย์แผนไทย</span> <span class="nb">ใช้งานได้จริง</span><span class="nb">ด้วยเครื่องมือดิจิทัล</span></h1>
-    <p class="lede">สังกัดสถาบันการแพทย์แผนไทย ปัจจุบันหมุนเวียนอยู่ที่กลุ่มงานติดตามประเมินผลและคลังข้อมูลสุขภาพ กรมการแพทย์แผนไทยและการแพทย์ทางเลือก</p>
-    <p class="cta"><a class="btn" href="#works">ดูผลงาน</a><a class="btn ghost" href="mailto:tanakrit.js@gmail.com">ส่งอีเมล</a></p>
+    <img class="square" src="img/slats.webp" width="900" height="900" alt="">
+    <h1 lang="en">Tanakrit<br>Jakkasen</h1>
+    <p class="who">ธนกฤต ข้าราชการผู้มีผลสัมฤทธิ์สูง (HiPPS)</p>
   </div>
-  <section class="device" id="frame" aria-labelledby="ft">
-    <div class="device-head"><h2 id="ft">เส้นทางสั่งสมประสบการณ์ 84 เดือน</h2><p id="prog">&nbsp;</p></div>
-    <div class="screen"><p class="say" id="say" aria-live="polite"></p><div class="tape" id="tape" aria-hidden="true"><i></i></div><div class="scale" id="scale" aria-hidden="true"></div></div>
-    <div id="grid"></div>
-    <div class="controls"><button type="button" id="prev">ก่อนหน้า</button><input type="range" id="fader" min="0" max="22" step="1" value="0" aria-label="เลื่อนดูหน่วยงาน"><button type="button" id="next">ถัดไป</button></div>
-    <ul class="key"><li><i class="d"></i>ผ่านแล้ว</li><li><i class="n"></i>กำลังปฏิบัติ</li><li><i></i>ยังไม่ถึง</li></ul>
-    <details id="all"><summary>ดูรายชื่อหน่วยงานทั้งหมด</summary><ul id="names"></ul></details>
-  </section>
+  <img class="tall" src="img/gable.webp" srcset="img/gable-800.webp 800w, img/gable.webp 1296w" sizes="(max-width:60rem) 100vw, 45vw" width="1296" height="1584" fetchpriority="high" alt="ภาพ 3 มิติ อาคารหน้าจั่วทรงไทยสีขาว มีช่องประตูสีน้ำเงิน">
 </div>
+<div class="wrap">
 <p class="message" id="message" role="alert" hidden></p>
-<section class="block" id="works" aria-labelledby="wt">
+<p class="statement">ทำให้ข้อมูลและภูมิปัญญา<span class="nb">การแพทย์แผนไทย</span><span class="nb">ใช้งานได้จริง</span><span class="nb">ด้วยเครื่องมือดิจิทัล</span></p>
+<section id="works" aria-labelledby="wt">
   <h2 id="wt">ผลงาน</h2>
-  <div class="tiles">
-  <article class="tile lead-work"><div>
-    <h3>รวมข้อมูลฝึกอบรม 49 หลักสูตรของกรมไว้ใน Dashboard เดียว</h3>
-    <p class="meta">ผู้พัฒนา, 27 พ.ย. – 17 ธ.ค. 2026</p><div class="micro" aria-hidden="true"><div class="marks sq" data-n="49"><span>49 หลักสูตร</span></div><div class="ruler" data-from="2026-11-27" data-to="2026-12-17"></div></div>
-    <dl><div><dt>ปัญหา</dt><dd>ข้อมูลการอบรมออนไลน์และการอบรมของกรมยังไม่มีหน้าสรุปให้เห็นภาพรวม</dd></div><div><dt>สิ่งที่ทำ</dt><dd>พัฒนาเว็บหลายหน้าที่เชื่อมกับ Google Sheet ไฟล์เดียว แก้ที่ชีตแล้วเว็บเห็นข้อมูลล่าสุด และแสดงเฉพาะข้อมูลสรุปตาม PDPA</dd></div><div><dt>ผลลัพธ์</dt><dd>ใช้งานจริงบนเว็บสถาบันฯ ดูข้อมูลผู้เรียนออนไลน์ 10,995 คน และผู้เข้าอบรม 52,749 คน ได้จากที่เดียว</dd></div></dl>
-    <p class="links"><a href="https://dtam-mooc-dashboard.vercel.app">เปิด Dashboard<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/></svg></a><a href="https://ittm.dtam.moph.go.th/index.php/e-learning">เปิดหน้า E-learning<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/></svg></a></p>
-  </div><figure><img src="img/dashboard.webp" srcset="img/dashboard-700.webp 700w, img/dashboard.webp 1400w" sizes="(max-width:60rem) 92vw, 36rem" width="1400" height="798" loading="lazy" alt="หน้า DTAM MOOC ของ Dashboard แสดง 14 หลักสูตร ผู้เรียน 10,995 คน เรียนจบ 3,263 คน และกราฟผู้เรียนรายหลักสูตร"><figcaption>Dashboard ระบบฝึกอบรมของกรม พัฒนาโดยธนกฤต</figcaption></figure></article>
-  <article class="tile wide-work">
-    <div><h3>เรียบเรียงคำตอบของประเทศไทยเป็นภาษาอังกฤษ ครบ 34 ข้อใน 3 วัน</h3><p class="meta">ผู้รวบรวมและเรียบเรียง, 1–3 ธ.ค. 2026</p><div class="micro" aria-hidden="true"><div class="marks bar" data-n="34"><span>34 ข้อ</span></div><div class="ruler" data-from="2026-12-01" data-to="2026-12-03"></div></div></div>
-    <div><p>แบบสอบถามนี้ใช้วิเคราะห์สถานการณ์การแพทย์ดั้งเดิมในบริการปฐมภูมิของภูมิภาค SEARO และ WPRO</p><p>สืบค้นข้อมูลจาก 5 แหล่ง เช่น HDC และ สปสช. แล้วเขียนร่างแรกครบทั้ง 9 หมวด</p></div>
+  <article class="work">
+    <div class="work-head"><h3>Dashboard ฝึกอบรมของกรม</h3><a class="go" href="https://dtam-mooc-dashboard.vercel.app">เปิด Dashboard<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 8v9H8"/></svg></a></div>
+    <div class="mount"><img src="img/dashboard.webp" srcset="img/dashboard-700.webp 700w, img/dashboard.webp 1400w" sizes="(max-width:60rem) 92vw, 36rem" width="1400" height="798" loading="lazy" alt="หน้า DTAM MOOC ของ Dashboard แสดง 14 หลักสูตร ผู้เรียน 10,995 คน เรียนจบ 3,263 คน และกราฟผู้เรียนรายหลักสูตร"></div>
+    <ul class="facts"><li>ผู้พัฒนา</li><li>49 หลักสูตร</li><li>ใช้งานจริงบนเว็บสถาบันฯ</li><li>27 พ.ย. – 17 ธ.ค. 2026</li></ul>
+    <p>รวมข้อมูลการอบรมออนไลน์และการอบรมของกรมที่ไม่เคยมีหน้าสรุปไว้ในที่เดียว ดูข้อมูลผู้เรียนออนไลน์ 10,995 คน และผู้เข้าอบรม 52,749 คนได้ทันที เว็บเชื่อมกับ Google Sheet ไฟล์เดียว แก้ที่ชีตแล้วเห็นข้อมูลล่าสุด และแสดงเฉพาะข้อมูลสรุปตาม PDPA</p>
+    <p><a class="go" href="https://ittm.dtam.moph.go.th/index.php/e-learning">เปิดหน้า E-learning ของสถาบันฯ<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 8v9H8"/></svg></a></p>
   </article>
-    <article class="tile hot"><h3>ติด 10 อันดับแรกใน DTAM Digital Hackathon 2026</h3><p class="meta">ผู้เข้าแข่งขัน ประเภทการผดุงครรภ์ไทย, <span class="nb">28–30 ต.ค. 2026</span></p><div class="micro" aria-hidden="true"><div class="marks ring" data-n="10"><span>10 อันดับแรก</span></div><div class="ruler" data-from="2026-10-28" data-to="2026-10-30"></div></div><p>ร่วมพัฒนานวัตกรรมดิจิทัลและ AI เรื่อง “อยู่ไฟ”</p></article>
-    <article class="tile"><h3>ตรวจทานตำรับยาใบลาน 20 ตำรับที่ AI อ่านไม่ผ่านเกณฑ์</h3><p class="meta">ผู้ตรวจทาน, 18 ธ.ค. 2026</p><div class="micro" aria-hidden="true"><div class="marks leaf" data-n="20"><span>20 ตำรับ</span></div><div class="ruler" data-from="2026-12-18" data-to="2026-12-18"></div></div><p>เทียบผลจากระบบ DTAM Bailanai กับภาพคัมภีร์ แล้วแก้ทั้งคำถ่ายถอดและคำอ่านปัจจุบัน</p></article>
-    <article class="tile"><h3>ดูแลงานเทคโนโลยีให้คณะกรรมการหลักสูตรปัญญ์พัฒน์ Academy</h3><p class="meta">ผู้ช่วยเลขานุการ, 15 ธ.ค. 2026</p><div class="micro" aria-hidden="true"><div class="marks half" data-n="3"><span>3 ชั่วโมง</span></div><div class="ruler" data-from="2026-12-15" data-to="2026-12-15"></div></div><p>ดูแลการประชุมทั้งในห้องและ Zoom และร่วมตรวจสอบการพัฒนาเว็บไซต์ของหลักสูตร</p><p class="links"><a href="https://panpat.dtam.moph.go.th">เปิดเว็บไซต์ปัญญ์พัฒน์<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/></svg></a></p></article>
-    <article class="tile"><h3>สอนการแพทย์แผนไทยเป็นภาษาอังกฤษให้ชาวต่างชาติ</h3><p class="meta">วิทยากร 6 ชั่วโมง, 16 พ.ย. 2026</p><div class="micro" aria-hidden="true"><div class="marks half" data-n="6"><span>6 ชั่วโมง</span></div><div class="ruler" data-from="2026-11-16" data-to="2026-11-16"></div></div><p>สอนที่วิทยาลัยพยาบาลบรมราชชนนี กรุงเทพ</p></article>
-  </div>
+  <article class="work">
+    <div class="work-head"><h3>ติด 10 อันดับแรก DTAM Digital Hackathon 2026</h3></div>
+    <img src="img/compress.webp" srcset="img/compress-800.webp 800w, img/compress.webp 1500w" sizes="(max-width:44rem) 100vw, 68rem" width="1500" height="940" loading="lazy" alt="ภาพ 3 มิติ ลูกประคบสีขาวสิบลูก ลูกหนึ่งผูกเชือกสีชมพู">
+    <ul class="facts"><li>ผู้เข้าแข่งขัน</li><li>การผดุงครรภ์ไทย</li><li>10 อันดับแรก</li><li>28–30 ต.ค. 2026</li></ul>
+    <p>ร่วมพัฒนานวัตกรรมดิจิทัลและ AI เรื่อง “อยู่ไฟ”</p>
+  </article>
+  <article class="work">
+    <div class="work-head"><h3>คำตอบของประเทศไทยในแบบสอบถามระดับภูมิภาค</h3></div>
+    <img src="img/sheets.webp" srcset="img/sheets-800.webp 800w, img/sheets.webp 1500w" sizes="(max-width:44rem) 100vw, 68rem" width="1500" height="940" loading="lazy" alt="ภาพ 3 มิติ แผ่นกระดาษ 34 แผ่นตั้งเรียงเป็นคลื่น แผ่นหนึ่งเป็นสีชมพู">
+    <ul class="facts"><li>ผู้รวบรวมและเรียบเรียง</li><li>34 ข้อ 9 หมวด</li><li>SEARO และ WPRO</li><li>1–3 ธ.ค. 2026</li></ul>
+    <p>สืบค้นข้อมูลจาก 5 แหล่ง เช่น HDC และ สปสช. แล้วเขียนร่างแรกเป็นภาษาอังกฤษครบทุกข้อใน 3 วัน เพื่อใช้วิเคราะห์สถานการณ์การแพทย์ดั้งเดิมในบริการปฐมภูมิ</p>
+  </article>
+  <article class="work">
+    <div class="work-head"><h3>ตรวจทานตำรับยาใบลาน</h3></div>
+    <img src="img/leaves.webp" srcset="img/leaves-800.webp 800w, img/leaves.webp 1500w" sizes="(max-width:44rem) 100vw, 68rem" width="1500" height="940" loading="lazy" alt="ภาพ 3 มิติ ใบลาน 20 ใบคลี่เป็นพัด มีไม้ประกับสีน้ำเงิน">
+    <ul class="facts"><li>ผู้ตรวจทาน</li><li>20 ตำรับ</li><li>DTAM Bailanai</li><li>18 ธ.ค. 2026</li></ul>
+    <p>ตรวจตำรับที่ AI อ่านไม่ผ่านเกณฑ์ เทียบกับภาพคัมภีร์ แล้วแก้ทั้งคำถ่ายถอดและคำอ่านปัจจุบัน</p>
+  </article>
+  <article class="work">
+    <div class="work-head"><h3>หลักสูตรปัญญ์พัฒน์ Academy</h3><a class="go" href="https://panpat.dtam.moph.go.th">เปิดเว็บไซต์<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 8v9H8"/></svg></a></div>
+    <img src="img/room.webp" srcset="img/room-800.webp 800w, img/room.webp 1500w" sizes="(max-width:44rem) 100vw, 68rem" width="1500" height="940" loading="lazy" alt="ภาพ 3 มิติ โต๊ะประชุมกลมกับที่นั่งหกตัว หน้าจอสีน้ำเงิน">
+    <ul class="facts"><li>ผู้ช่วยเลขานุการ</li><li>6 หลักสูตร</li><li>ห้องประชุมและ Zoom</li><li>15 ธ.ค. 2026</li></ul>
+    <p>ดูแลงานเทคโนโลยีให้การประชุมคณะกรรมการอำนวยการ และร่วมตรวจสอบการพัฒนาเว็บไซต์ของหลักสูตร</p>
+  </article>
+  <article class="work">
+    <div class="work-head"><h3>สอนการแพทย์แผนไทยเป็นภาษาอังกฤษ</h3></div>
+    <img src="img/class.webp" srcset="img/class-800.webp 800w, img/class.webp 1500w" sizes="(max-width:44rem) 100vw, 68rem" width="1500" height="940" loading="lazy" alt="ภาพ 3 มิติ ห้องเรียนสีขาว มีกระดานสีชมพู">
+    <ul class="facts"><li>วิทยากร</li><li>6 ชั่วโมง</li><li>วิทยาลัยพยาบาลบรมราชชนนี กรุงเทพ</li><li>16 พ.ย. 2026</li></ul>
+    <p>บรรยายให้ผู้เรียนชาวต่างชาติ</p>
+  </article>
 </section>
-<section class="totals" id="totals" aria-label="สรุปกิจกรรม"><p><b id="n">–</b>กิจกรรม</p><p><b id="h">–</b>ชั่วโมงสะสม</p><a class="btn" href="activities.html">ดูกิจกรรมทั้งหมด</a></section>
+<section id="frame" aria-labelledby="ft">
+  <div class="route-head"><h2 id="ft">เส้นทาง 84 เดือน</h2><p id="prog">&nbsp;</p></div>
+  <div id="grid"></div>
+  <div class="pick"><p class="say" id="say" aria-live="polite"></p><div class="step"><button type="button" id="prev">ก่อนหน้า</button><button type="button" id="next">ถัดไป</button></div></div>
+  <ul class="key"><li><i class="d"></i>ผ่านแล้ว</li><li><i class="n"></i>กำลังปฏิบัติ</li><li><i></i>ยังไม่ถึง</li></ul>
+  <details id="all"><summary>ดูรายชื่อหน่วยงานทั้งหมด</summary><ul id="names"></ul></details>
+</section>
+<section class="about" id="totals" aria-labelledby="at">
+  <div><h2 id="at">เกี่ยวกับ</h2><p>ธนกฤตสังกัดสถาบันการแพทย์แผนไทย กรมการแพทย์แผนไทยและการแพทย์ทางเลือก ปัจจุบันหมุนเวียนอยู่ที่กลุ่มงานติดตามประเมินผลและคลังข้อมูลสุขภาพ</p></div>
+  <div><p><b id="n">–</b>กิจกรรม</p><p><b id="h">–</b>ชั่วโมงสะสม</p><a class="btn" href="activities.html">ดูกิจกรรมทั้งหมด</a></div>
+</section>
+</div>
 </main>
-<footer class="wrap"><span>ข้อมูล ณ วันที่ <span id="exported">–</span></span><span class="links"><a href="mailto:tanakrit.js@gmail.com">tanakrit.js@gmail.com</a><a href="https://github.com/tanakrit-js">GitHub ของธนกฤต<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/></svg></a></span></footer>
+<footer id="contact">
+  <div class="wrap foot">
+    <p class="foot-name"><span lang="en">Tanakrit Jakkasen</span></p>
+    <div><h2>ติดต่อ</h2><a href="mailto:tanakrit.js@gmail.com">tanakrit.js@gmail.com</a></div>
+    <div><h2>ออนไลน์</h2><a href="https://github.com/tanakrit-js">GitHub</a></div>
+  </div>
+  <div class="base"><div class="wrap"><span>ข้อมูล ณ วันที่ <span id="exported">–</span></span><span>ภาพประกอบสร้างด้วยโปรแกรม 3 มิติ ยกเว้นภาพหน้าจอ Dashboard</span></div></div>
+</footer>
 <noscript><p class="wrap">เปิดใช้ JavaScript เพื่อดูข้อมูลในหน้านี้</p></noscript>
 </body>
 </html>
