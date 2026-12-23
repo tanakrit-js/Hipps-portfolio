@@ -25,7 +25,7 @@ const isNext = (a) => a.end >= TODAY;
 
 function setupTheme() {
   const root = document.documentElement, button = $("#theme");
-  const label = () => { button.textContent = root.dataset.theme === "dark" ? "โหมดสว่าง" : "โหมดมืด"; };
+  const label = () => button.setAttribute("aria-label", root.dataset.theme === "dark" ? "เปลี่ยนเป็นโหมดสว่าง" : "เปลี่ยนเป็นโหมดมืด");
   button.addEventListener("click", () => {
     root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
     try { localStorage.theme = root.dataset.theme; } catch {}
@@ -154,26 +154,34 @@ function rotation(data) {
     document.querySelectorAll(".unit").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.no === u.no)));
     $("#say").replaceChildren(el("b", { textContent: u.name }), `${month(a)} ถึง ${month(b)}, ${u.months} เดือน, ${status}`);
   };
-  let at = 0, current = null;
-  for (const u of data.units) {
+  const picks = [];
+  const pick = (i) => {
+    current = (i + picks.length) % picks.length;
+    picks[current]();
+  };
+  let at = 0, current = 0;
+  for (const [i, u] of data.units.entries()) {
     const a = at, b = at + u.months - 1;
     at = b + 1;
     const [cls, status] = b < now ? ["done", "ผ่านแล้ว"] : a <= now ? ["now", "กำลังปฏิบัติ"] : ["", "ยังไม่ถึง"];
     for (let p = a; p <= b;) {
       const row = Math.floor(p / 12), end = Math.min(b, row * 12 + 11);
-      const unit = el("button", { type: "button", className: `unit ${cls}`, textContent: u.short, onclick: () => select(u, a, b, status) });
+      const unit = el("button", { type: "button", className: `unit ${cls}`, textContent: u.short, onclick: () => pick(i) });
       unit.style.gridColumn = `${p % 12 + 2} / span ${end - p + 1}`;
       unit.dataset.no = u.no;
+      unit.style.setProperty("--i", row);
       unit.setAttribute("aria-label", `${u.name}, ${status}`);
       unit.setAttribute("aria-pressed", "false");
       rows[row].append(unit);
       p = end + 1;
     }
-    if (cls === "now") current = () => select(u, a, b, status);
+    picks.push(() => select(u, a, b, status));
+    if (cls === "now") current = i;
   }
   $("#grid").append(...rows);
-  if (current) current();
-  $("#frame").hidden = false;
+  $("#prev").onclick = () => pick(current - 1);
+  $("#next").onclick = () => pick(current + 1);
+  pick(current);
 }
 
 async function load(path) {
@@ -195,7 +203,6 @@ async function main() {
       rotation(route);
       $("#n").textContent = num(items.length);
       $("#h").textContent = num(hours(items));
-      $("#totals").hidden = false;
     } else {
       summary(items, types, isLead);
       activities(items, types, isLead);
@@ -204,6 +211,7 @@ async function main() {
     console.error(err);
     $("#message").textContent = "โหลดข้อมูลไม่ได้ ตรวจอินเทอร์เน็ตแล้วโหลดหน้านี้ใหม่";
     $("#message").hidden = false;
+    if ($("#frame")) $("#frame").hidden = $("#totals").hidden = true;
   }
 }
 main();
