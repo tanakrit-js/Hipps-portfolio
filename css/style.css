@@ -229,3 +229,4 @@ footer{display:flex;flex-wrap:wrap;gap:0 2rem;justify-content:space-between;alig
 }
 @media (max-width:44rem){.totals .btn{margin-left:0;width:100%}}
 @media print{.hero{grid-template-columns:1fr 1fr}.hero figure{margin-right:0}.lead-work dl{grid-template-columns:repeat(3,1fr)}.pair{grid-template-columns:1fr 1fr}.unit{font-size:.75rem}.unit::before{content:none}}
+@media (min-width:44.01rem) and (max-width:64rem){.unit{padding-inline:.375rem;font-size:.8125rem}}
