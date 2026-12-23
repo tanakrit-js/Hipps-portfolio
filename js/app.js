@@ -152,7 +152,12 @@ function rotation(data) {
     el("div", { className: "fy" }, el("span", { textContent: startY + 544 + i, title: "ปีงบประมาณ" })));
   const select = (u, a, b, status) => {
     document.querySelectorAll(".unit").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.no === u.no)));
-    $("#say").replaceChildren(el("b", { textContent: u.name }), `${month(a)} ถึง ${month(b)}, ${u.months} เดือน, ${status}`);
+    $("#say").replaceChildren(el("b", { textContent: u.name }), el("span", { textContent: `${month(a)} ถึง ${month(b)}, ${u.months} เดือน, ${status}` }));
+    const mark = $("#tape i");
+    mark.style.left = `${a / total * 100}%`;
+    mark.style.width = `${u.months / total * 100}%`;
+    $("#fader").value = current;
+    $("#fader").setAttribute("aria-valuetext", `${u.name}, ${status}`);
   };
   const picks = [];
   const pick = (i) => {
@@ -166,7 +171,7 @@ function rotation(data) {
     const [cls, status] = b < now ? ["done", "ผ่านแล้ว"] : a <= now ? ["now", "กำลังปฏิบัติ"] : ["", "ยังไม่ถึง"];
     for (let p = a; p <= b;) {
       const row = Math.floor(p / 12), end = Math.min(b, row * 12 + 11);
-      const unit = el("button", { type: "button", className: `unit ${cls}`, textContent: u.short, onclick: () => pick(i) });
+      const unit = el("button", { type: "button", className: `unit ${cls}`, textContent: u.no, title: u.name, onclick: () => pick(i) });
       unit.style.gridColumn = `${p % 12 + 2} / span ${end - p + 1}`;
       unit.dataset.no = u.no;
       unit.style.setProperty("--i", row);
@@ -176,9 +181,13 @@ function rotation(data) {
       p = end + 1;
     }
     picks.push(() => select(u, a, b, status));
+    $("#names").append(el("li", { className: cls }, el("b", { textContent: u.no }), el("span", { textContent: u.name }), el("small", { textContent: `${month(a)} ถึง ${month(b)}` })));
     if (cls === "now") current = i;
   }
   $("#grid").append(...rows);
+  $("#fader").max = picks.length - 1;
+  $("#fader").oninput = (e) => pick(Number(e.target.value));
+  addEventListener("beforeprint", () => { $("#all").open = true; });
   $("#prev").onclick = () => pick(current - 1);
   $("#next").onclick = () => pick(current + 1);
   pick(current);
