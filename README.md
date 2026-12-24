@@ -1,6 +1,6 @@
 # แฟ้มผลงาน
 
-แฟ้มผลงาน HiPPS เปิดดูที่ https://tanakrit-js.github.io/portfolio/
+แฟ้มผลงาน HiPPS เปิดดูที่ https://tanakrit-js.github.io/Hipps-portfolio/
 
 - กิจกรรมอยู่ใน `data/activities.json` ตัวเลขและกราฟกิจกรรมคำนวณจากไฟล์นี้
 - กรอบหมุนเวียนอยู่ใน `data/rotation.json` สถานะคำนวณจากวันที่ปัจจุบัน
