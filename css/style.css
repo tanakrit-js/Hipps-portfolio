@@ -199,3 +199,5 @@ thead th{border-bottom-color:var(--ink);white-space:nowrap;font-weight:400;color
   #frame{margin-top:0;break-before:page}.unit{font-size:.6875rem;padding-inline:.25rem;text-align:left}.unit::before{content:none}
   .about{margin-block:1rem;break-inside:avoid}.about>div{padding:1.25rem}.list tr{break-inside:avoid}
 }
+.hero h1 .mr{display:block;font-size:.4em;line-height:1.2}
+.who{text-align:center;padding-inline:1rem}.who p{margin:.5rem 0 0}.who .post{margin:0;font-weight:500;font-size:1.25rem}
